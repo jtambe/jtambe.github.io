@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-11-02T04:01:35.236Z",
-  "mostRecentCongressUpdate": "2026-11-01T11:31:20Z",
+  "lastUpdated": "2026-12-26T22:21:17.970Z",
+  "mostRecentCongressUpdate": "2026-12-17T21:00:27Z",
   "states": {
     "Alabama": {
       "senators": [
@@ -73,11 +73,11 @@
     "Arizona": {
       "senators": [
         {
-          "name": "Kelly, Mark",
+          "name": "Gallego, Ruben",
           "party": "Democratic"
         },
         {
-          "name": "Gallego, Ruben",
+          "name": "Kelly, Mark",
           "party": "Democratic"
         }
       ],
@@ -341,11 +341,6 @@
           "district": 33
         },
         {
-          "name": "Gomez, Jimmy",
-          "party": "Democratic",
-          "district": 34
-        },
-        {
           "name": "Torres, Norma J.",
           "party": "Democratic",
           "district": 35
@@ -533,11 +528,11 @@
     "Delaware": {
       "senators": [
         {
-          "name": "Coons, Christopher A.",
+          "name": "Blunt Rochester, Lisa",
           "party": "Democratic"
         },
         {
-          "name": "Blunt Rochester, Lisa",
+          "name": "Coons, Christopher A.",
           "party": "Democratic"
         }
       ],
@@ -552,11 +547,11 @@
     "Florida": {
       "senators": [
         {
-          "name": "Scott, Rick",
+          "name": "Moody, Ashley",
           "party": "Republican"
         },
         {
-          "name": "Moody, Ashley",
+          "name": "Scott, Rick",
           "party": "Republican"
         }
       ],
@@ -932,11 +927,11 @@
     "Indiana": {
       "senators": [
         {
-          "name": "Young, Todd",
+          "name": "Banks, Jim",
           "party": "Republican"
         },
         {
-          "name": "Banks, Jim",
+          "name": "Young, Todd",
           "party": "Republican"
         }
       ],
@@ -1171,11 +1166,11 @@
     "Maryland": {
       "senators": [
         {
-          "name": "Van Hollen, Chris",
+          "name": "Alsobrooks, Angela D.",
           "party": "Democratic"
         },
         {
-          "name": "Alsobrooks, Angela D.",
+          "name": "Van Hollen, Chris",
           "party": "Democratic"
         }
       ],
@@ -1966,11 +1961,11 @@
     "Ohio": {
       "senators": [
         {
-          "name": "Moreno, Bernie",
-          "party": "Republican"
+          "name": "Brown, Sherrod",
+          "party": "Democratic"
         },
         {
-          "name": "Husted, Jon",
+          "name": "Moreno, Bernie",
           "party": "Republican"
         }
       ],
@@ -2055,17 +2050,17 @@
     "Oklahoma": {
       "senators": [
         {
-          "name": "Lankford, James",
+          "name": "Hern, Kevin",
           "party": "Republican"
         },
         {
-          "name": "Armstrong, Alan",
+          "name": "Lankford, James",
           "party": "Republican"
         }
       ],
       "representatives": [
         {
-          "name": "Hern, Kevin",
+          "name": "Tedford, Mark",
           "party": "Republican",
           "district": 1
         },
@@ -2587,11 +2582,11 @@
     "Utah": {
       "senators": [
         {
-          "name": "Lee, Mike",
+          "name": "Curtis, John R.",
           "party": "Republican"
         },
         {
-          "name": "Curtis, John R.",
+          "name": "Lee, Mike",
           "party": "Republican"
         }
       ],
