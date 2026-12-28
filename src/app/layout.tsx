@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "./components/header";
+import GoogleAnalytics from "./components/google-analytics";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,6 +43,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://jtambe.github.io",
   },
+  verification: {
+    google: "9ehKu6WbN-BlEVqzBH-oaAs8mCyNH5gSAgTfCUpAaho",
+  },
   robots: {
     index: true,
     follow: true,
@@ -77,6 +81,7 @@ export default function RootLayout({
       >
         <Header />
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   );
