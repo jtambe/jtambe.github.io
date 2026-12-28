@@ -25,6 +25,27 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@media print {
+  header,
+  .print-hidden {
+    display: none !important;
+  }
+
+  .all-questions-page {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .all-questions-page details:not([open]) > :not(summary) {
+    display: block !important;
+  }
+
+  .all-questions-page details,
+  .all-questions-page article {
+    break-inside: avoid;
+  }
+}
+
 @layer utilities {
   /* Chrome, Safari and Opera */
   .scrollbar-hidden::-webkit-scrollbar {
