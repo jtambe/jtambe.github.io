@@ -164,7 +164,7 @@ export default function CivicsQuiz() {
     return (
         <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
             {/* Header */}
-            <div className="mb-8 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm">
+            <div className="mb-8 rounded-2xl border border-blue-200 bg-linear-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm">
                 <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
                     2026 U.S. Citizenship Civics Test Practice (128 Questions)
                 </h1>
@@ -183,7 +183,7 @@ export default function CivicsQuiz() {
                 </div>
                 <div className="h-3 w-full rounded-full bg-gray-200 overflow-hidden">
                     <div
-                        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500"
+                        className="h-full rounded-full bg-linear-to-r from-blue-500 to-indigo-600 transition-all duration-500"
                         style={{ width: `${progressPercentage}%` }}
                     />
                 </div>
@@ -413,7 +413,7 @@ export default function CivicsQuiz() {
                     <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">{current.question}</h2>
 
                     {revealed ? (
-                        <div className="mt-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 p-6">
+                        <div className="mt-6 rounded-xl bg-linear-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 p-6">
                             <p className="mb-3 text-sm font-semibold text-blue-900">Accepted Answers</p>
                             {current.isStateSpecific && !userState && (
                                 <p className="mb-3 rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-800">
@@ -539,7 +539,7 @@ export default function CivicsQuiz() {
                             <button
                                 type="button"
                                 onClick={() => setRevealed(true)}
-                                className="rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:from-blue-700 hover:to-indigo-700 transition-all"
+                                className="rounded-lg bg-linear-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:from-blue-700 hover:to-indigo-700 transition-all"
                             >
                                 Show Answer
                             </button>
@@ -548,14 +548,14 @@ export default function CivicsQuiz() {
                                 <button
                                     type="button"
                                     onClick={() => markResult(true)}
-                                    className="rounded-lg bg-gradient-to-r from-emerald-600 to-green-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:from-emerald-700 hover:to-green-700 transition-all"
+                                    className="rounded-lg bg-linear-to-r from-emerald-600 to-green-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:from-emerald-700 hover:to-green-700 transition-all"
                                 >
                                     ✓ I Got It
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => markResult(false)}
-                                    className="rounded-lg bg-gradient-to-r from-rose-600 to-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:from-rose-700 hover:to-red-700 transition-all"
+                                    className="rounded-lg bg-linear-to-r from-rose-600 to-red-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:from-rose-700 hover:to-red-700 transition-all"
                                 >
                                     ✗ I Missed It
                                 </button>
