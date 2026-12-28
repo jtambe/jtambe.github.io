@@ -91,76 +91,94 @@ export default function AllQuestionsClient() {
             </div>
 
             <div ref={questionsRef} className="space-y-8">
-                {SECTION_OPTIONS.map((section) => (
-                    <section key={section} aria-labelledby={`section-${section}`} className="rounded-xl border-2 border-gray-300 bg-white p-5 shadow-sm">
-                        <h2 id={`section-${section}`} className="mb-5 border-b border-gray-200 pb-3 text-2xl font-bold text-gray-900">
-                            {section}
-                        </h2>
-                        {SUBSECTION_MAP[section].map((subsection) => {
-                            const questions = CIVICS_QUESTIONS.filter((question) => question.subsection === subsection);
-                            if (questions.length === 0) return null;
+                {SECTION_OPTIONS.map((section) => {
+                    const sectionQuestions = CIVICS_QUESTIONS.filter((question) => question.section === section);
 
-                            return (
-                                <div key={subsection} className="mb-6 last:mb-0">
-                                    <h3 className="mb-3 text-lg font-semibold text-indigo-900">{subsection}</h3>
-                                    <div className="space-y-3">
-                                        {questions.map((question) => {
-                                            const answers = question.isStateSpecific && !userState
-                                                ? ["Answers vary by state. Select your state above to see the current answer."]
-                                                : getAnswersForQuestion(question, userState);
-                                            const acceptedAnswers = answers.filter((answer) => !answer.startsWith("__META_"));
-                                            const notes = answers
-                                                .filter((answer) => answer.startsWith("__META_"))
-                                                .map((answer) => answer.replace(/^__META_[A-Z]+__/, ""));
+                    return (
+                        <section key={section} aria-labelledby={`section-${section}`} className="rounded-xl border-2 border-gray-300 bg-white shadow-sm">
+                            <details>
+                                <summary className="cursor-pointer p-5">
+                                    <h2 id={`section-${section}`} className="inline text-2xl font-bold text-gray-900">
+                                        {section}
+                                    </h2>
+                                    <span className="ml-3 text-sm text-gray-600">
+                                        {sectionQuestions.length} questions
+                                    </span>
+                                </summary>
+                                <div className="space-y-6 border-t border-gray-200 p-5">
+                                    {SUBSECTION_MAP[section].map((subsection) => {
+                                        const questions = sectionQuestions.filter((question) => question.subsection === subsection);
+                                        if (questions.length === 0) return null;
 
-                                            return (
-                                                <article key={question.id} className="rounded-lg border border-gray-200 p-4">
-                                                    <h3 className="text-base font-semibold text-gray-900">
-                                                        <span className="mr-2 text-gray-500">#{question.id}</span>
-                                                        {question.question}
-                                                        {question.isFor65Plus && (
-                                                            <span className="ml-2 inline-block rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
-                                                                65/20 exemption (*)
-                                                            </span>
-                                                        )}
-                                                    </h3>
-                                                    {question.isStateSpecific && (
-                                                        <p className="mt-2 text-sm text-amber-800">
-                                                            State-specific answer; check USCIS for the official currently serving.
-                                                        </p>
-                                                    )}
-                                                    <details className="mt-2">
-                                                        <summary className="cursor-pointer font-medium text-blue-800">
-                                                            Accepted answers
-                                                        </summary>
-                                                        <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-800">
-                                                            {acceptedAnswers.map((answer, index) => (
-                                                                <li key={index}>{answer}</li>
-                                                            ))}
-                                                        </ul>
-                                                        {notes.length > 0 && (
-                                                            <ul className="mt-2 list-disc pl-6 text-sm text-gray-700">
-                                                                {notes.map((note, index) => <li key={index}>{note}</li>)}
-                                                            </ul>
-                                                        )}
-                                                        {question.referenceNote && (
-                                                            <p className="mt-3 text-sm text-gray-700">
-                                                                {question.referenceNote.text}{" "}
-                                                                <Link href={question.referenceNote.url} target="_blank" rel="noopener noreferrer" className="underline">
-                                                                    Official reference
-                                                                </Link>
-                                                            </p>
-                                                        )}
-                                                    </details>
-                                                </article>
-                                            );
-                                        })}
-                                    </div>
+                                        return (
+                                            <details key={subsection} className="rounded-lg border border-gray-200">
+                                                <summary className="cursor-pointer bg-indigo-50 p-4 font-semibold text-indigo-900">
+                                                    {subsection}
+                                                    <span className="ml-2 text-sm font-normal text-gray-600">
+                                                        {questions.length} questions
+                                                    </span>
+                                                </summary>
+                                                <div className="space-y-3 border-t border-gray-200 p-4">
+                                                    {questions.map((question) => {
+                                                        const answers = question.isStateSpecific && !userState
+                                                            ? ["Answers vary by state. Select your state above to see the current answer."]
+                                                            : getAnswersForQuestion(question, userState);
+                                                        const acceptedAnswers = answers.filter((answer) => !answer.startsWith("__META_"));
+                                                        const notes = answers
+                                                            .filter((answer) => answer.startsWith("__META_"))
+                                                            .map((answer) => answer.replace(/^__META_[A-Z]+__/, ""));
+
+                                                        return (
+                                                            <article key={question.id} className="rounded-lg border border-gray-200 p-4">
+                                                                <h3 className="text-base font-semibold text-gray-900">
+                                                                    <span className="mr-2 text-gray-500">#{question.id}</span>
+                                                                    {question.question}
+                                                                    {question.isFor65Plus && (
+                                                                        <span className="ml-2 inline-block rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
+                                                                            65/20 exemption (*)
+                                                                        </span>
+                                                                    )}
+                                                                </h3>
+                                                                {question.isStateSpecific && (
+                                                                    <p className="mt-2 text-sm text-amber-800">
+                                                                        State-specific answer; check USCIS for the official currently serving.
+                                                                    </p>
+                                                                )}
+                                                                <details className="mt-2">
+                                                                    <summary className="cursor-pointer font-medium text-blue-800">
+                                                                        Accepted answers
+                                                                    </summary>
+                                                                    <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-800">
+                                                                        {acceptedAnswers.map((answer, index) => (
+                                                                            <li key={index}>{answer}</li>
+                                                                        ))}
+                                                                    </ul>
+                                                                    {notes.length > 0 && (
+                                                                        <ul className="mt-2 list-disc pl-6 text-sm text-gray-700">
+                                                                            {notes.map((note, index) => <li key={index}>{note}</li>)}
+                                                                        </ul>
+                                                                    )}
+                                                                    {question.referenceNote && (
+                                                                        <p className="mt-3 text-sm text-gray-700">
+                                                                            {question.referenceNote.text}{" "}
+                                                                            <Link href={question.referenceNote.url} target="_blank" rel="noopener noreferrer" className="underline">
+                                                                                Official reference
+                                                                            </Link>
+                                                                        </p>
+                                                                    )}
+                                                                </details>
+                                                            </article>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </details>
+                                        );
+                                    })}
                                 </div>
-                            );
-                        })}
-                    </section>
-                ))}
+                            </details>
+                        </section>
+                    );
+                })}
             </div>
 
             <nav aria-label="Civics pages" className="print-hidden mt-10 flex flex-wrap justify-center gap-5 border-t border-gray-300 pt-6">
