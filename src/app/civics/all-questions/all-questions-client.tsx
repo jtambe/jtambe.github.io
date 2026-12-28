@@ -1,22 +1,74 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import type { MainSection, SubSection } from "../types";
 import { CIVICS_QUESTIONS, SECTION_OPTIONS, SUBSECTION_MAP, US_STATES } from "../../../data/civics-data";
 import { getAnswersForQuestion } from "../utils";
 
 export default function AllQuestionsClient() {
     const [userState, setUserState] = useState("");
-    const questionsRef = useRef<HTMLDivElement>(null);
+    const [expandedSections, setExpandedSections] = useState<Set<MainSection>>(new Set());
+    const [expandedSubsections, setExpandedSubsections] = useState<Set<SubSection>>(new Set());
+    const [expandedQuestions, setExpandedQuestions] = useState<Set<number>>(new Set());
 
-    function setAllExpanded(expanded: boolean) {
-        questionsRef.current?.querySelectorAll("details").forEach((details) => {
-            details.open = expanded;
+    function toggleSection(section: MainSection) {
+        setExpandedSections((previous) => {
+            const next = new Set(previous);
+            if (next.has(section)) next.delete(section);
+            else next.add(section);
+            return next;
         });
     }
 
+    function toggleSubsection(subsection: SubSection) {
+        setExpandedSubsections((previous) => {
+            const next = new Set(previous);
+            if (next.has(subsection)) next.delete(subsection);
+            else next.add(subsection);
+            return next;
+        });
+    }
+
+    function toggleQuestion(questionId: number) {
+        setExpandedQuestions((previous) => {
+            const next = new Set(previous);
+            if (next.has(questionId)) next.delete(questionId);
+            else next.add(questionId);
+            return next;
+        });
+    }
+
+    function expandAll() {
+        setExpandedSections(new Set(SECTION_OPTIONS));
+        setExpandedSubsections(new Set(Object.values(SUBSECTION_MAP).flat()));
+        setExpandedQuestions(new Set(CIVICS_QUESTIONS.map((question) => question.id)));
+    }
+
+    function collapseAll() {
+        setExpandedSections(new Set());
+        setExpandedSubsections(new Set());
+        setExpandedQuestions(new Set());
+    }
+
+    const questionsBySection = useMemo(() => {
+        const grouped = new Map<MainSection, Map<SubSection, typeof CIVICS_QUESTIONS>>();
+
+        SECTION_OPTIONS.forEach((section) => {
+            const subsections = new Map<SubSection, typeof CIVICS_QUESTIONS>();
+            SUBSECTION_MAP[section].forEach((subsection) => subsections.set(subsection, []));
+            grouped.set(section, subsections);
+        });
+
+        CIVICS_QUESTIONS.forEach((question) => {
+            grouped.get(question.section)?.get(question.subsection)?.push(question);
+        });
+
+        return grouped;
+    }, []);
+
     return (
-        <section className="all-questions-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="mb-8 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm">
                 <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
                     All 128 USCIS Civics Test Questions and Answers
@@ -68,14 +120,14 @@ export default function AllQuestionsClient() {
                 <div className="mt-4 flex flex-wrap gap-3">
                     <button
                         type="button"
-                        onClick={() => setAllExpanded(true)}
+                        onClick={expandAll}
                         className="rounded-lg bg-blue-700 px-4 py-2 font-semibold text-white hover:bg-blue-800"
                     >
                         Expand All
                     </button>
                     <button
                         type="button"
-                        onClick={() => setAllExpanded(false)}
+                        onClick={collapseAll}
                         className="rounded-lg border border-gray-400 bg-white px-4 py-2 font-semibold text-gray-800 hover:bg-gray-100"
                     >
                         Collapse All
@@ -90,77 +142,227 @@ export default function AllQuestionsClient() {
                 </div>
             </div>
 
-            <div ref={questionsRef} className="space-y-8">
-                {SECTION_OPTIONS.map((section) => (
-                    <section key={section} aria-labelledby={`section-${section}`} className="rounded-xl border-2 border-gray-300 bg-white p-5 shadow-sm">
-                        <h2 id={`section-${section}`} className="mb-5 border-b border-gray-200 pb-3 text-2xl font-bold text-gray-900">
-                            {section}
-                        </h2>
-                        {SUBSECTION_MAP[section].map((subsection) => {
-                            const questions = CIVICS_QUESTIONS.filter((question) => question.subsection === subsection);
-                            if (questions.length === 0) return null;
+            <div className="space-y-4">
+                {SECTION_OPTIONS.map((section) => {
+                    const subsectionMap = questionsBySection.get(section);
+                    const totalSectionQuestions = Array.from(subsectionMap?.values() || []).reduce(
+                        (sum, questions) => sum + questions.length,
+                        0
+                    );
+                    const isSectionExpanded = expandedSections.has(section);
+                    const sectionId = section.toLowerCase().replaceAll(" ", "-");
 
-                            return (
-                                <div key={subsection} className="mb-6 last:mb-0">
-                                    <h3 className="mb-3 text-lg font-semibold text-indigo-900">{subsection}</h3>
-                                    <div className="space-y-3">
-                                        {questions.map((question) => {
-                                            const answers = question.isStateSpecific && !userState
-                                                ? ["Answers vary by state. Select your state above to see the current answer."]
-                                                : getAnswersForQuestion(question, userState);
-                                            const acceptedAnswers = answers.filter((answer) => !answer.startsWith("__META_"));
-                                            const notes = answers
-                                                .filter((answer) => answer.startsWith("__META_"))
-                                                .map((answer) => answer.replace(/^__META_[A-Z]+__/, ""));
+                    return (
+                        <section key={section} className="overflow-hidden rounded-xl border-2 border-gray-300 bg-white shadow-md">
+                            <h2 className="m-0">
+                                <button
+                                    type="button"
+                                    aria-expanded={isSectionExpanded}
+                                    aria-controls={`section-content-${sectionId}`}
+                                    onClick={() => toggleSection(section)}
+                                    className="flex w-full items-center justify-between p-6 text-left transition-colors hover:bg-blue-50"
+                                >
+                                    <span className="flex items-center gap-4">
+                                        <span aria-hidden="true" className="text-2xl font-bold text-blue-600">
+                                            {isSectionExpanded ? "▼" : "▶"}
+                                        </span>
+                                        <span>
+                                            <span className="block text-2xl font-bold text-gray-900">{section}</span>
+                                            <span className="mt-1 block text-sm text-gray-600">
+                                                {totalSectionQuestions} question{totalSectionQuestions !== 1 ? "s" : ""}
+                                            </span>
+                                        </span>
+                                    </span>
+                                    <span className="rounded-full bg-blue-600 px-4 py-2 text-sm font-bold text-white">
+                                        {totalSectionQuestions}
+                                    </span>
+                                </button>
+                            </h2>
 
-                                            return (
-                                                <article key={question.id} className="rounded-lg border border-gray-200 p-4">
-                                                    <h3 className="text-base font-semibold text-gray-900">
-                                                        <span className="mr-2 text-gray-500">#{question.id}</span>
-                                                        {question.question}
-                                                        {question.isFor65Plus && (
-                                                            <span className="ml-2 inline-block rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-900">
-                                                                65/20 exemption (*)
+                            <div
+                                id={`section-content-${sectionId}`}
+                                hidden={!isSectionExpanded}
+                                className="border-t-2 border-gray-300 bg-gray-50 p-4"
+                            >
+                                <div className="space-y-3">
+                                    {Array.from(subsectionMap?.entries() || []).map(([subsection, questions]) => {
+                                        const isSubsectionExpanded = expandedSubsections.has(subsection);
+                                        const subsectionId = subsection.toLowerCase().replaceAll(" ", "-");
+
+                                        return (
+                                            <div key={subsection} className="overflow-hidden rounded-lg border-2 border-gray-300 bg-white shadow-sm">
+                                                <h3 className="m-0">
+                                                    <button
+                                                        type="button"
+                                                        aria-expanded={isSubsectionExpanded}
+                                                        aria-controls={`subsection-content-${subsectionId}`}
+                                                        onClick={() => toggleSubsection(subsection)}
+                                                        className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-indigo-50"
+                                                    >
+                                                        <span className="flex items-center gap-3">
+                                                            <span aria-hidden="true" className="text-xl font-semibold text-indigo-600">
+                                                                {isSubsectionExpanded ? "▼" : "▶"}
                                                             </span>
-                                                        )}
-                                                    </h3>
-                                                    {question.isStateSpecific && (
-                                                        <p className="mt-2 text-sm text-amber-800">
-                                                            State-specific answer; check USCIS for the official currently serving.
-                                                        </p>
-                                                    )}
-                                                    <details className="mt-2">
-                                                        <summary className="cursor-pointer font-medium text-blue-800">
-                                                            Accepted answers
-                                                        </summary>
-                                                        <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-800">
-                                                            {acceptedAnswers.map((answer, index) => (
-                                                                <li key={index}>{answer}</li>
-                                                            ))}
-                                                        </ul>
-                                                        {notes.length > 0 && (
-                                                            <ul className="mt-2 list-disc pl-6 text-sm text-gray-700">
-                                                                {notes.map((note, index) => <li key={index}>{note}</li>)}
-                                                            </ul>
-                                                        )}
-                                                        {question.referenceNote && (
-                                                            <p className="mt-3 text-sm text-gray-700">
-                                                                {question.referenceNote.text}{" "}
-                                                                <Link href={question.referenceNote.url} target="_blank" rel="noopener noreferrer" className="underline">
-                                                                    Official reference
-                                                                </Link>
-                                                            </p>
-                                                        )}
-                                                    </details>
-                                                </article>
-                                            );
-                                        })}
-                                    </div>
+                                                            <span>
+                                                                <span className="block text-lg font-bold text-gray-900">{subsection}</span>
+                                                                <span className="mt-0.5 block text-xs text-gray-600">
+                                                                    {questions.length} question{questions.length !== 1 ? "s" : ""}
+                                                                </span>
+                                                            </span>
+                                                        </span>
+                                                        <span className="rounded-full bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-800">
+                                                            {questions.length}
+                                                        </span>
+                                                    </button>
+                                                </h3>
+
+                                                <div
+                                                    id={`subsection-content-${subsectionId}`}
+                                                    hidden={!isSubsectionExpanded}
+                                                    className="border-t border-gray-200 bg-gradient-to-br from-gray-50 to-blue-50 p-3"
+                                                >
+                                                    <div className="space-y-2">
+                                                        {questions.map((question) => {
+                                                            const isQuestionExpanded = expandedQuestions.has(question.id);
+                                                            const answers = getAnswersForQuestion(question, userState);
+                                                            const metadataAnswers = answers.filter((answer) => answer.startsWith("__META_"));
+                                                            const regularAnswers = answers.filter((answer) => !answer.startsWith("__META_"));
+
+                                                            return (
+                                                                <article key={question.id} className="overflow-hidden rounded-lg border border-gray-300 bg-white shadow-sm">
+                                                                    <h3 className="m-0">
+                                                                        <button
+                                                                            type="button"
+                                                                            aria-expanded={isQuestionExpanded}
+                                                                            aria-controls={`question-answers-${question.id}`}
+                                                                            onClick={() => toggleQuestion(question.id)}
+                                                                            className="flex w-full items-start gap-3 p-3 text-left transition-colors hover:bg-gray-50"
+                                                                        >
+                                                                            <span aria-hidden="true" className="mt-1 flex-shrink-0 text-base font-semibold text-gray-600">
+                                                                                {isQuestionExpanded ? "▼" : "▶"}
+                                                                            </span>
+                                                                            <span className="flex-grow">
+                                                                                <span className="mb-1.5 flex flex-wrap items-center gap-2">
+                                                                                    <span className="rounded-full bg-gray-700 px-2.5 py-0.5 text-xs font-bold text-white">
+                                                                                        #{question.id}
+                                                                                    </span>
+                                                                                    {question.isFor65Plus && (
+                                                                                        <span
+                                                                                            title="65/20 exemption question"
+                                                                                            className="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-semibold text-purple-800"
+                                                                                        >
+                                                                                            65+
+                                                                                        </span>
+                                                                                    )}
+                                                                                    {question.isStateSpecific && (
+                                                                                        <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                                                                                            State
+                                                                                        </span>
+                                                                                    )}
+                                                                                </span>
+                                                                                <span className="block text-sm font-semibold text-gray-900">
+                                                                                    {question.question}
+                                                                                </span>
+                                                                            </span>
+                                                                        </button>
+                                                                    </h3>
+
+                                                                    <div
+                                                                        id={`question-answers-${question.id}`}
+                                                                        hidden={!isQuestionExpanded}
+                                                                        className="border-t border-gray-200 bg-gradient-to-br from-blue-50 to-indigo-50 p-3"
+                                                                    >
+                                                                        <p className="mb-2 text-xs font-bold uppercase tracking-wide text-blue-900">
+                                                                            Accepted Answers
+                                                                        </p>
+                                                                        {question.isStateSpecific && !userState && (
+                                                                            <p className="mb-2 rounded-lg border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800">
+                                                                                Please select your state above to see state-specific answers.
+                                                                            </p>
+                                                                        )}
+                                                                        {metadataAnswers.length > 0 && (
+                                                                            <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                                                                                <div className="space-y-1.5">
+                                                                                    {metadataAnswers.map((meta, index) => {
+                                                                                        if (meta.startsWith("__META_SUMMARY__")) {
+                                                                                            return (
+                                                                                                <p key={index} className="font-semibold">
+                                                                                                    {meta.replace("__META_SUMMARY__", "")}
+                                                                                                </p>
+                                                                                            );
+                                                                                        }
+                                                                                        if (meta.startsWith("__META_INFO__")) {
+                                                                                            const nextMeta = metadataAnswers[index + 1];
+                                                                                            const url = nextMeta?.startsWith("__META_LINK__")
+                                                                                                ? nextMeta.replace("__META_LINK__", "")
+                                                                                                : null;
+                                                                                            return (
+                                                                                                <p key={index}>
+                                                                                                    ℹ️ {meta.replace("__META_INFO__", "")}{" "}
+                                                                                                    {url && (
+                                                                                                        <Link href={url} target="_blank" rel="noopener noreferrer" className="break-all font-semibold text-amber-900 underline">
+                                                                                                            {url}
+                                                                                                        </Link>
+                                                                                                    )}
+                                                                                                </p>
+                                                                                            );
+                                                                                        }
+                                                                                        if (meta.startsWith("__META_LINK__")) {
+                                                                                            if (metadataAnswers[index - 1]?.startsWith("__META_INFO__")) return null;
+                                                                                            const url = meta.replace("__META_LINK__", "");
+                                                                                            return (
+                                                                                                <p key={index}>
+                                                                                                    <Link href={url} target="_blank" rel="noopener noreferrer" className="break-all font-semibold text-amber-900 underline">
+                                                                                                        {url}
+                                                                                                    </Link>
+                                                                                                </p>
+                                                                                            );
+                                                                                        }
+                                                                                        if (meta.startsWith("__META_DATE__")) {
+                                                                                            return <p key={index}>📅 {meta.replace("__META_DATE__", "")}</p>;
+                                                                                        }
+                                                                                        if (meta.startsWith("__META_HEADER__")) {
+                                                                                            return (
+                                                                                                <p key={index} className="mt-1.5 border-t border-amber-300 pt-1.5 font-semibold">
+                                                                                                    {meta.replace("__META_HEADER__", "")}
+                                                                                                </p>
+                                                                                            );
+                                                                                        }
+                                                                                        return null;
+                                                                                    })}
+                                                                                </div>
+                                                                            </div>
+                                                                        )}
+                                                                        <ul className="space-y-1.5">
+                                                                            {regularAnswers.map((answer, index) => (
+                                                                                <li key={index} className="flex items-start gap-2 text-sm text-gray-900">
+                                                                                    <span aria-hidden="true" className="text-base font-bold text-blue-600">•</span>
+                                                                                    <span>{answer}</span>
+                                                                                </li>
+                                                                            ))}
+                                                                        </ul>
+                                                                        {question.referenceNote && (
+                                                                            <p className="mt-3 rounded-lg border border-sky-200 bg-sky-50 p-2 text-xs text-sky-900">
+                                                                                Note: {question.referenceNote.text}{" "}
+                                                                                <Link href={question.referenceNote.url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                                                                                    {question.referenceNote.url}
+                                                                                </Link>
+                                                                            </p>
+                                                                        )}
+                                                                    </div>
+                                                                </article>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
                                 </div>
-                            );
-                        })}
-                    </section>
-                ))}
+                            </div>
+                        </section>
+                    );
+                })}
             </div>
 
             <nav aria-label="Civics pages" className="print-hidden mt-10 flex flex-wrap justify-center gap-5 border-t border-gray-300 pt-6">
