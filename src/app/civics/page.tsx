@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import CivicsQuiz from "./civics-quiz";
 
 export const metadata: Metadata = {
-    title: "2026 U.S. Civics Test Practice Quiz (All 128 Official USCIS Questions)",
+    title: "U.S. Citizenship Civics Test Practice (All 128 Official USCIS Questions)",
     description:
-        "Free interactive practice quiz for the 2025/2026 USCIS naturalization citizenship test. Study all 128 official civics questions with random mode, 65/20 exemption filter, state-specific answers, and mistake tracking.",
+        "Free interactive practice quiz for the official 128-question USCIS naturalization civics test (2025 version). Study with random mode, 65/20 exemption filter, state-specific answers, and mistake tracking.",
     keywords: [
         "US civics quiz",
         "USCIS practice test",
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
         "civics practice",
     ],
     openGraph: {
-        title: "2026 U.S. Civics Test Practice Quiz (All 128 Official USCIS Questions)",
+        title: "U.S. Citizenship Civics Test Practice (All 128 Official USCIS Questions)",
         description:
-            "Free interactive practice quiz for the 2025/2026 USCIS naturalization citizenship test. Study all 128 official civics questions with random mode, 65/20 exemption filter, state-specific answers, and mistake tracking.",
+            "Free interactive practice quiz for the official 128-question USCIS naturalization civics test (2025 version). Study with random mode, 65/20 exemption filter, state-specific answers, and mistake tracking.",
         url: "https://jtambe.github.io/civics",
         type: "website",
         images: [{ url: "https://jtambe.github.io/LinkedinProfile.jpg" }],
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "2026 U.S. Civics Test Practice Quiz (All 128 Official USCIS Questions)",
+        title: "U.S. Citizenship Civics Test Practice (All 128 Official USCIS Questions)",
         description:
-            "Free interactive practice quiz for the 2025/2026 USCIS naturalization citizenship test. Study all 128 official civics questions with random mode, 65/20 exemption filter, state-specific answers, and mistake tracking.",
+            "Free interactive practice quiz for the official 128-question USCIS naturalization civics test (2025 version). Study with random mode, 65/20 exemption filter, state-specific answers, and mistake tracking.",
         images: ["https://jtambe.github.io/LinkedinProfile.jpg"],
     },
 };

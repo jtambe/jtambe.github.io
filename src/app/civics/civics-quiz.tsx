@@ -166,7 +166,7 @@ export default function CivicsQuiz() {
             {/* Header */}
             <div className="mb-8 rounded-2xl border border-blue-200 bg-linear-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm">
                 <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                    2026 U.S. Citizenship Civics Test Practice (128 Questions)
+                    U.S. Citizenship Civics Test Practice (All 128 Official USCIS Questions)
                 </h1>
                 <p className="mt-3 max-w-3xl text-gray-700">
                     Practice all 128 USCIS civics questions with sequential or random modes, star important questions, and track your progress.

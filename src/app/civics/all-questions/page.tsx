@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import AllQuestionsClient from "./all-questions-client";
 
 export const metadata: Metadata = {
-    title: "All 128 USCIS Civics Questions and Answers (2025/2026 Test Guide)",
+    title: "All 128 USCIS Civics Test Questions and Answers",
     description:
-        "Complete study list of all 128 official USCIS civics test questions and answers for the U.S. citizenship interview, organized by American Government, History, and Symbols, including 65/20 exemption questions.",
+        "Complete study guide with all 128 official USCIS naturalization civics test questions and answers (2025 version), organized by American Government, American History, and Symbols & Holidays, including 65/20 exemption questions.",
     keywords: [
         "USCIS civics questions",
         "US citizenship test",
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
         "civics answers",
     ],
     openGraph: {
-        title: "All 128 USCIS Civics Questions and Answers (2025/2026 Test Guide)",
+        title: "All 128 USCIS Civics Test Questions and Answers",
         description:
-            "Complete study list of all 128 official USCIS civics test questions and answers for the U.S. citizenship interview, organized by American Government, History, and Symbols, including 65/20 exemption questions.",
+            "Complete study guide with all 128 official USCIS naturalization civics test questions and answers (2025 version), organized by American Government, American History, and Symbols & Holidays, including 65/20 exemption questions.",
         url: "https://jtambe.github.io/civics/all-questions",
         type: "website",
         images: [{ url: "https://jtambe.github.io/LinkedinProfile.jpg" }],
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "All 128 USCIS Civics Questions and Answers (2025/2026 Test Guide)",
+        title: "All 128 USCIS Civics Test Questions and Answers",
         description:
-            "Complete study list of all 128 official USCIS civics test questions and answers for the U.S. citizenship interview, organized by American Government, History, and Symbols, including 65/20 exemption questions.",
+            "Complete study guide with all 128 official USCIS naturalization civics test questions and answers (2025 version), organized by American Government, American History, and Symbols & Holidays, including 65/20 exemption questions.",
         images: ["https://jtambe.github.io/LinkedinProfile.jpg"],
     },
 };

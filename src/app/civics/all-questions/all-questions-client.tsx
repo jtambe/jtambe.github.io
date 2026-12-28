@@ -19,7 +19,7 @@ export default function AllQuestionsClient() {
         <section className="all-questions-page mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="mb-8 rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm">
                 <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                    All 128 Official USCIS Civics Questions &amp; Answers (2025/2026 Version)
+                    All 128 USCIS Civics Test Questions and Answers
                 </h1>
                 <p className="mt-3 max-w-3xl text-gray-700">
                     Study all 128 official questions and accepted answers, organized by American Government, American History, and Symbols and Holidays.
@@ -32,7 +32,7 @@ export default function AllQuestionsClient() {
 
             <section aria-labelledby="test-context" className="mb-8 rounded-xl border border-indigo-200 bg-indigo-50 p-6">
                 <h2 id="test-context" className="text-xl font-bold text-gray-900">
-                    About the 2025/2026 USCIS Civics Test
+                    About the 2025 USCIS Naturalization Civics Test
                 </h2>
                 <p className="mt-3 text-gray-800">
                     Applicants who file Form N-400 on or after October 20, 2025 take the 2025 naturalization civics test. The officer asks up to 20 questions from the 128-question list; the test ends when you answer 12 correctly or 9 incorrectly, and 12 correct answers are needed to pass.
