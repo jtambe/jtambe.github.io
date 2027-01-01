@@ -1533,12 +1533,12 @@ export const CIVICS_QUESTIONS: CivicsQuestion[] = [
 
 export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     "Alabama": {
-        senators: ["Katie Britt", "Tommy Tuberville"],
-        governor: "Kay Ivey",
+        senators: ["Katie Britt", "Barry Moore"],
+        governor: "Tommy Tuberville",
         capital: "Montgomery"
     },
     "Alaska": {
-        senators: ["Dan Sullivan", "Lisa Murkowski"],
+        senators: ["Lisa Murkowski", "Mary Peltola"],
         governor: "Jonathan Kreiss-Tomkins",
         capital: "Juneau"
     },
@@ -1554,12 +1554,12 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "California": {
         senators: ["Adam Schiff", "Alex Padilla"],
-        governor: "Gavin Newsom",
+        governor: "Xavier Becerra",
         capital: "Sacramento"
     },
     "Colorado": {
         senators: ["John Hickenlooper", "Michael Bennet"],
-        governor: "Jared Polis",
+        governor: "Phil Weiser",
         capital: "Denver"
     },
     "Connecticut": {
@@ -1574,12 +1574,12 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "Florida": {
         senators: ["Rick Scott", "Ashley Moody"],
-        governor: "Ron DeSantis",
+        governor: "Byron Donalds",
         capital: "Tallahassee"
     },
     "Georgia": {
         senators: ["Jon Ossoff", "Raphael Warnock"],
-        governor: "Brian Kemp",
+        governor: "Keisha Lance Bottoms",
         capital: "Atlanta"
     },
     "Hawaii": {
@@ -1593,7 +1593,7 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
         capital: "Boise"
     },
     "Illinois": {
-        senators: ["Dick Durbin", "Tammy Duckworth"],
+        senators: ["Tammy Duckworth", "Juliana Stratton"],
         governor: "J.B. Pritzker",
         capital: "Springfield"
     },
@@ -1603,28 +1603,28 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
         capital: "Indianapolis"
     },
     "Iowa": {
-        senators: ["Chuck Grassley", "Joni Ernst"],
-        governor: "Kim Reynolds",
+        senators: ["Chuck Grassley", "Josh Turek"],
+        governor: "Rob Sand",
         capital: "Des Moines"
     },
     "Kansas": {
-        senators: ["Jerry Moran", "Roger Marshall"],
-        governor: "Laura Kelly",
+        senators: ["Jerry Moran", "Adam Hamilton"],
+        governor: "Cindy Holscher",
         capital: "Topeka"
     },
     "Kentucky": {
-        senators: ["Mitch McConnell", "Rand Paul"],
+        senators: ["Rand Paul", "Andy Barr"],
         governor: "Andy Beshear",
         capital: "Frankfort"
     },
     "Louisiana": {
-        senators: ["Bill Cassidy", "John Kennedy"],
+        senators: ["John Kennedy", "Julia Letlow"],
         governor: "Jeff Landry",
         capital: "Baton Rouge"
     },
     "Maine": {
-        senators: ["Angus King", "Susan Collins"],
-        governor: "Janet Mills",
+        senators: ["Angus King", "Troy Jackson"],
+        governor: "Hannah Pingree",
         capital: "Augusta"
     },
     "Maryland": {
@@ -1638,17 +1638,17 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
         capital: "Boston"
     },
     "Michigan": {
-        senators: ["Gary Peters", "Elissa Slotkin"],
-        governor: "Gretchen Whitmer",
+        senators: ["Elissa Slotkin", "Abdul El-Sayed"],
+        governor: "Jocelyn Benson",
         capital: "Lansing"
     },
     "Minnesota": {
-        senators: ["Amy Klobuchar", "Tina Smith"],
-        governor: "Tim Walz",
+        senators: ["Kelly Morrison", "Peggy Flanagan"],
+        governor: "Amy Klobuchar",
         capital: "St. Paul"
     },
     "Mississippi": {
-        senators: ["Cindy Hyde-Smith", "Roger Wicker"],
+        senators: ["Roger Wicker", "Scott Colom"],
         governor: "Tate Reeves",
         capital: "Jackson"
     },
@@ -1658,7 +1658,7 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
         capital: "Jefferson City"
     },
     "Montana": {
-        senators: ["Steve Daines", "Tim Sheehy"],
+        senators: ["Tim Sheehy", "Kurt Alme"],
         governor: "Greg Gianforte",
         capital: "Helena"
     },
@@ -1669,11 +1669,11 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "Nevada": {
         senators: ["Catherine Cortez Masto", "Jacky Rosen"],
-        governor: "Joe Lombardo",
+        governor: "Aaron Ford",
         capital: "Carson City"
     },
     "New Hampshire": {
-        senators: ["Jeanne Shaheen", "Maggie Hassan"],
+        senators: ["Maggie Hassan", "Chris Pappas"],
         governor: "Kelly Ayotte",
         capital: "Concord"
     },
@@ -1684,7 +1684,7 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "New Mexico": {
         senators: ["Martin Heinrich", "Ben Ray Luján"],
-        governor: "Michelle Lujan Grisham",
+        governor: "Deb Haaland",
         capital: "Santa Fe"
     },
     "New York": {
@@ -1693,7 +1693,7 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
         capital: "Albany"
     },
     "North Carolina": {
-        senators: ["Ted Budd", "Thom Tillis"],
+        senators: ["Ted Budd", "Roy Cooper"],
         governor: "Josh Stein",
         capital: "Raleigh"
     },
@@ -1704,12 +1704,12 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "Ohio": {
         senators: ["Bernie Moreno", "Sherrod Brown"],
-        governor: "Mike DeWine",
+        governor: "Amy Acton",
         capital: "Columbus"
     },
     "Oklahoma": {
-        senators: ["James Lankford", "Alan Armstrong"],
-        governor: "Kevin Stitt",
+        senators: ["James Lankford", "Kevin Hern"],
+        governor: "Mike Mazzei",
         capital: "Oklahoma City"
     },
     "Oregon": {
@@ -1724,12 +1724,12 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "Rhode Island": {
         senators: ["Jack Reed", "Sheldon Whitehouse"],
-        governor: "Dan McKee",
+        governor: "Helena Foulkes",
         capital: "Providence"
     },
     "South Carolina": {
-        senators: ["Lindsey Graham", "Tim Scott"],
-        governor: "Henry McMaster",
+        senators: ["Tim Scott", "Annie Andrews"],
+        governor: "Alan Wilson",
         capital: "Columbia"
     },
     "South Dakota": {
@@ -1738,13 +1738,13 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
         capital: "Pierre"
     },
     "Tennessee": {
-        senators: ["Marsha Blackburn", "Bill Hagerty"],
-        governor: "Bill Lee",
+        senators: ["Bill Hagerty", "TBD"],
+        governor: "Marsha Blackburn",
         capital: "Nashville"
     },
     "Texas": {
-        senators: ["John Cornyn", "Ted Cruz"],
-        governor: "Greg Abbott",
+        senators: ["Ted Cruz", "James Talarico"],
+        governor: "Gina Hinojosa",
         capital: "Austin"
     },
     "Utah": {
@@ -1774,13 +1774,12 @@ export const STATE_SPECIFIC_ANSWERS: Record<string, StateData> = {
     },
     "Wisconsin": {
         senators: ["Ron Johnson", "Tammy Baldwin"],
-        governor: "Tony Evers",
+        governor: "David Crowley",
         capital: "Madison"
     },
     "Wyoming": {
-        senators: ["John Barrasso", "Cynthia Lummis"],
-        governor: "Mark Gordon",
+        senators: ["John Barrasso", "Harriet Hageman"],
+        governor: "Eric Barlow",
         capital: "Cheyenne"
     }
 };
-
